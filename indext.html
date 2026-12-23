@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miracle Mart - Grocery Delivery Marketplace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-main {
+    max-width: 1400px;
+    margin: auto;
+    min-height: 72px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #126b3f;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #f59e0b;
+}
+
+.search-area {
+    flex: 1;
+    position: relative;
+}
+
+.search-area input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0 45px 0 16px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-area input:focus {
+    border-color: #126b3f;
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 13px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-btn {
+    border: 1px solid #d1d5db;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.header-btn:hover {
+    background: #f3f4f6;
+}
+
+.cart-btn {
+    background: #126b3f;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.cart-count {
+    background: #f59e0b;
+    color: #111827;
+    border-radius: 20px;
+    padding: 2px 7px;
+    margin-left: 4px;
+}
+
+/* NAV */
+
+.navbar {
+    border-top: 1px solid #f0f0f0;
+}
+
+.nav-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+}
+
+.nav-inner a {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #4b5563;
+}
+
+.nav-inner a:hover {
+    color: #126b3f;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #e8f7ef, #fff7df);
+}
+
+.hero-inner {
+    max-width: 1400px;
+    margin: auto;
+    min-height: 430px;
+    padding: 70px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: white;
+    color: #126b3f;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    line-height: 1.08;
+    margin-bottom: 18px;
+    color: #123b2a;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #4b5563;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    border: none;
+    background: #126b3f;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.secondary-btn {
+    border: 1px solid #126b3f;
+    background: white;
+    color: #126b3f;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.hero-card {
+    width: 360px;
+    min-height: 260px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.hero-card h3 {
+    margin-bottom: 18px;
+    color: #123b2a;
+}
+
+.delivery-feature {
+    display: flex;
+    gap: 12px;
+    margin: 17px 0;
+}
+
+.feature-icon {
+    width: 38px;
+    height: 38px;
+    background: #e8f7ef;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GENERAL */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 55px 24px;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+.section-subtitle {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+/* LOCATION */
+
+.location-box {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 45px;
+}
+
+.location-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.location-row input {
+    flex: 1;
+    min-width: 230px;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.location-status {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 25px 12px;
+    border-radius: 13px;
+    text-align: center;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    border-color: #126b3f;
+}
+
+.category-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.product-image {
+    height: 190px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-category {
+    color: #6b7280;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.product-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #126b3f;
+    margin-bottom: 14px;
+}
+
+.add-cart {
+    width: 100%;
+    border: none;
+    background: #126b3f;
+    color: white;
+    padding: 11px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+/* SEARCH RESULTS */
+
+#searchResults {
+    display: none;
+}
+
+.no-results {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e5e7eb;
+}
+
+.service-card h3 {
+    margin: 12px 0 8px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.dashboard-card h3 {
+    margin-bottom: 10px;
+}
+
+.dashboard-btn {
+    margin-top: 15px;
+    border: none;
+    background: #126b3f;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+/* ORDER TRACKING */
+
+.tracking-box {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+}
+
+.tracking-line {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 30px;
+}
+
+.tracking-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.tracking-circle {
+    width: 40px;
+    height: 40px;
+    margin: auto auto 8px;
+    border-radius: 50%;
+    background: #126b3f;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10261c;
+    color: white;
+    margin-top: 50px;
+}
+
+.footer-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 50px 24px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-column h3 {
+    margin-bottom: 16px;
+}
+
+.footer-column p,
+.footer-column a {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #294036;
+    text-align: center;
+    padding: 18px;
+    color: #cbd5e1;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+}
+
+.modal-large {
+    max-width: 900px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    border: none;
+    background: none;
+    font-size: 25px;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* CART */
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-controls button {
+    border: 1px solid #d1d5db;
+    background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.cart-total {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: none;
+    background: #126b3f;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* ALERT */
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-top: 12px;
+    display: none;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .header-main {
+        flex-wrap: wrap;
+    }
+
+    .search-area {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .header-main {
+        padding: 12px 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-line {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="header-main">
+
+        <a href="#" class="logo">
+            Miracle <span>Mart</span>
+        </a>
+
+        <div class="search-area">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for groceries, products and more..."
+                oninput="searchProducts()"
+            >
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="header-actions">
+            <button class="header-btn" onclick="openModal('loginModal')">
+                Login
+            </button>
+
+            <button class="cart-btn" onclick="openCart()">
+                Cart <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </div>
+
+    <div class="navbar">
+        <div class="nav-inner">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#services">Services</a>
+            <a href="#orders">Track Order</a>
+            <a href="#vendor">Become a Vendor</a>
+            <a href="#delivery">Become a Delivery Partner</a>
+        </div>
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-inner">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                Your Everyday Grocery Marketplace
+            </div>
+
+            <h1>
+                Everything You Need,
+                Delivered Simply.
+            </h1>
+
+            <p>
+                Shop everyday grocery essentials from trusted stores
+                through Miracle Mart and get your order delivered to
+                your selected home address.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="primary-btn">
+                    Start Shopping
+                </a>
+
+                <button class="secondary-btn" onclick="openModal('locationModal')">
+                    Set Delivery Address
+                </button>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <h3>Why Miracle Mart?</h3>
+
+            <div class="delivery-feature">
+                <div class="feature-icon">🏪</div>
+                <div>
+                    <strong>Multiple Stores</strong>
+                    <p>Discover products from participating stores.</p>
+                </div>
+            </div>
+
+            <div class="delivery-feature">
+                <div class="feature-icon">📍</div>
+                <div>
+                    <strong>Home Delivery</strong>
+                    <p>Choose your delivery address before ordering.</p>
+                </div>
+            </div>
+
+            <div class="delivery-feature">
+                <div class="feature-icon">🚚</div>
+                <div>
+                    <strong>Delivery Partners</strong>
+                    <p>Orders can be assigned to delivery partners.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCATION -->
+
+<section class="container">
+
+    <div class="location-box">
+
+        <h2>Delivery Location</h2>
+
+        <p class="section-subtitle">
+            Enter your home address so Miracle Mart can check delivery availability.
+        </p>
+
+        <div class="location-row">
+
+            <input
+                type="text"
+                id="addressInput"
+                placeholder="Enter your complete home address"
+            >
+
+            <button
+                class="primary-btn"
+                onclick="checkDelivery()"
+            >
+                Check Delivery
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="useLocation()"
+            >
+                Use Current Location
+            </button>
+
+        </div>
+
+        <div id="locationStatus" class="location-status"></div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="container" id="categories">
+
+    <h2 class="section-title">Shop by Category</h2>
+
+    <p class="section-subtitle">
+        Browse everyday essentials from different grocery categories.
+    </p>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('Spices')">
+            <div class="category-icon">🌶️</div>
+            Spices
+        </div>
+
+        <div class="category" onclick="filterCategory('Biscuits')">
+            <div class="category-icon">🍪</div>
+            Biscuits
+        </div>
+
+        <div class="category" onclick="filterCategory('Oil')">
+            <div class="category-icon">🫗</div>
+            Cooking Oil
+        </div>
+
+        <div class="category" onclick="filterCategory('Flour')">
+            <div class="category-icon">🌾</div>
+            Flour
+        </div>
+
+        <div class="category" onclick="filterCategory('Rice')">
+            <div class="category-icon">🍚</div>
+            Rice
+        </div>
+
+        <div class="category" onclick="filterCategory('Sugar')">
+            <div class="category-icon">🍬</div>
+            Sugar
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="container" id="products">
+
+    <h2 class="section-title">Popular Products</h2>
+
+    <p class="section-subtitle">
+        Everyday products available through the Miracle Mart marketplace.
+    </p>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div id="searchResults"></div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="container" id="services">
+
+    <h2 class="section-title">Miracle Mart Services</h2>
+
+    <p class="section-subtitle">
+        A marketplace connecting customers, stores and delivery partners.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="category-icon">🛒</div>
+            <h3>Customer Shopping</h3>
+            <p>
+                Customers can browse products, add items to cart and place orders.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="category-icon">🏪</div>
+            <h3>Store Marketplace</h3>
+            <p>
+                Independent stores can participate and list their products.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="category-icon">🚚</div>
+            <h3>Delivery Network</h3>
+            <p>
+                Delivery partners can receive and complete eligible orders.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="category-icon">📊</div>
+            <h3>Order Management</h3>
+            <p>
+                Orders can be managed through customer, store and admin systems.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ORDER TRACKING -->
+
+<section class="container" id="orders">
+
+    <h2 class="section-title">Track Your Order</h2>
+
+    <p class="section-subtitle">
+        Enter your order ID to check the current order status.
+    </p>
+
+    <div class="tracking-box">
+
+        <div class="location-row">
+
+            <input
+                type="text"
+                id="trackingInput"
+                placeholder="Enter order ID"
+            >
+
+            <button
+                class="primary-btn"
+                onclick="trackOrder()"
+            >
+                Track Order
+            </button>
+
+        </div>
+
+        <div id="trackingResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- VENDOR -->
+
+<section class="container" id="vendor">
+
+    <h2 class="section-title">Grow Your Store with Miracle Mart</h2>
+
+    <p class="section-subtitle">
+        Store owners can join the marketplace and offer their products to customers.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>🏪 Store Registration</h3>
+            <p>
+                Create a store profile and provide your business information.
+            </p>
+            <button class="dashboard-btn" onclick="openModal('vendorModal')">
+                Register Store
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📦 Product Management</h3>
+            <p>
+                Add products, prices and stock information to your store.
+            </p>
+            <button class="dashboard-btn" onclick="openModal('vendorModal')">
+                Manage Store
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>💰 Order Earnings</h3>
+            <p>
+                View orders and manage your store's marketplace activity.
+            </p>
+            <button class="dashboard-btn" onclick="openModal('vendorModal')">
+                Vendor Dashboard
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DELIVERY PARTNER -->
+
+<section class="container" id="delivery">
+
+    <h2 class="section-title">Become a Delivery Partner</h2>
+
+    <p class="section-subtitle">
+        Help deliver eligible Miracle Mart orders to customers.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>🚚 Delivery Registration</h3>
+            <p>
+                Submit your information to apply as a delivery partner.
+            </p>
+            <button class="dashboard-btn" onclick="openModal('deliveryModal')">
+                Apply Now
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📍 Delivery Area</h3>
+            <p>
+                Orders can be assigned according to supported delivery areas.
+            </p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📦 Order Handling</h3>
+            <p>
+                Accept eligible orders and update delivery status.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN -->
+
+<section class="container">
+
+    <h2 class="section-title">Platform Management</h2>
+
+    <p class="section-subtitle">
+        Administrative features planned for the Miracle Mart marketplace.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>👥 Users</h3>
+            <p>Manage customers, stores and delivery partners.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📦 Orders</h3>
+            <p>Monitor order status, cancellations and delivery progress.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>💼 Commission</h3>
+            <p>Manage marketplace commission rules and order earnings.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="footer-column">
+            <h3>Miracle Mart</h3>
+            <p>
+                A grocery marketplace connecting customers,
+                stores and delivery partners.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Marketplace</h3>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#orders">Track Order</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Partners</h3>
+            <a href="#vendor">Become a Vendor</a>
+            <a href="#delivery">Become a Delivery Partner</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Miracle Mart. All rights reserved.
+    </div>
+
+</footer>
+
+
+<!-- CART MODAL -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('cartModal')">
+            ×
+        </button>
+
+        <h2>Your Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            Total: ₹<span id="cartTotal">0</span>
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="openCheckout()"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('checkoutModal')">
+            ×
+        </button>
+
+        <h2>Checkout</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input id="checkoutName" type="text" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input id="checkoutPhone" type="tel" placeholder="Enter your mobile number">
+        </div>
+
+        <div class="form-group">
+            <label>Home Delivery Address</label>
+            <textarea id="checkoutAddress" placeholder="Enter your complete home address"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+                <option value="COD">Cash on Delivery</option>
+                <option value="ONLINE">Online Payment</option>
+            </select>
+        </div>
+
+        <div id="checkoutAlert" class="alert"></div>
+
+        <button
+            class="checkout-btn"
+            onclick="placeOrder()"
+        >
+            Place Order
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('loginModal')">
+            ×
+        </button>
+
+        <h2>Login to Miracle Mart</h2>
+
+        <div class="form-group">
+            <label>Mobile Number or Email</label>
+            <input type="text" placeholder="Enter mobile number or email">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter password">
+        </div>
+
+        <button class="checkout-btn" onclick="loginDemo()">
+            Login
+        </button>
+
+        <div id="loginAlert" class="alert"></div>
+
+    </div>
+
+</div>
+
+
+<!-- LOCATION MODAL -->
+
+<div class="modal" id="locationModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('locationModal')">
+            ×
+        </button>
+
+        <h2>Set Delivery Address</h2>
+
+        <div class="form-group">
+            <label>Home Address</label>
+            <textarea
+                id="modalAddress"
+                placeholder="Enter your complete home address"
+            ></textarea>
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="saveAddress()"
+        >
+            Save Address
+        </button>
+
+        <div id="addressAlert" class="alert"></div>
+
+    </div>
+
+</div>
+
+
+<!-- VENDOR MODAL -->
+
+<div class="modal" id="vendorModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('vendorModal')">
+            ×
+        </button>
+
+        <h2>Vendor Registration</h2>
+
+        <div class="form-group">
+            <label>Store Name</label>
+            <input type="text" placeholder="Enter store name">
+        </div>
+
+        <div class="form-group">
+            <label>Owner Name</label>
+            <input type="text" placeholder="Enter owner name">
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number">
+        </div>
+
+        <div class="form-group">
+            <label>Store Address</label>
+            <textarea placeholder="Enter store address"></textarea>
+        </div>
+
+        <button class="checkout-btn" onclick="vendorSubmit()">
+            Submit Application
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- DELIVERY MODAL -->
+
+<div class="modal" id="deliveryModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal('deliveryModal')">
+            ×
+        </button>
+
+        <h2>Delivery Partner Application</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number">
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Area</label>
+            <input type="text" placeholder="Enter your delivery area">
+        </div>
+
+        <button class="checkout-btn" onclick="deliverySubmit()">
+            Submit Application
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* PRODUCT DATA */
+
+const products = [
+    {
+        id: 1,
+        name: "Premium Spice Pack",
+        category: "Spices",
+        price: 50,
+        icon: "🌶️"
+    },
+    {
+        id: 2,
+        name: "Classic Biscuits",
+        category: "Biscuits",
+        price: 30,
+        icon: "🍪"
+    },
+    {
+        id: 3,
+        name: "Cooking Oil",
+        category: "Oil",
+        price: 150,
+        icon: "🫗"
+    },
+    {
+        id: 4,
+        name: "Premium Maida",
+        category: "Flour",
+        price: 60,
+        icon: "🌾"
+    },
+    {
+        id: 5,
+        name: "Daily Rice",
+        category: "Rice",
+        price: 70,
+        icon: "🍚"
+    },
+    {
+        id: 6,
+        name: "White Sugar",
+        category: "Sugar",
+        price: 55,
+        icon: "🍬"
+    },
+    {
+        id: 7,
+        name: "Turmeric Powder",
+        category: "Spices",
+        price: 45,
+        icon: "🟡"
+    },
+    {
+        id: 8,
+        name: "Salted Biscuits",
+        category: "Biscuits",
+        price: 25,
+        icon: "🍪"
+    }
+];
+
+let cart = [];
+
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(list = products) {
+
+    const grid = document.getElementById("productGrid");
+
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+
+        grid.innerHTML = `
+            <div class="no-results">
+                <h3>No products found</h3>
+                <p>Try searching for another product.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    list.forEach(product => {
+
+        grid.innerHTML += `
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    ${product.icon}
+                </div>
+
+                <div class="product-info">
+
+                    <div class="product-category">
+                        ${product.category}
+                    </div>
+
+                    <div class="product-name">
+                        ${product.name}
+                    </div>
+
+                    <div class="product-price">
+                        ₹${product.price}
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        onclick="addToCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+
+/* SEARCH */
+
+function searchProducts() {
+
+    const search =
+        document.getElementById("searchInput").value
+        .toLowerCase()
+        .trim();
+
+    if (!search) {
+
+        displayProducts(products);
+        return;
+    }
+
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(search) ||
+        product.category.toLowerCase().includes(search)
+    );
+
+    displayProducts(filtered);
+}
+
+
+/* CATEGORY FILTER */
+
+function filterCategory(category) {
+
+    const filtered = products.filter(
+        product => product.category === category
+    );
+
+    displayProducts(filtered);
+
+    document.getElementById("products")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+
+/* CART */
+
+function addToCart(id) {
+
+    const product = products.find(
+        product => product.id === id
+    );
+
+    const existing = cart.find(
+        item => item.id === id
+    );
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateCartCount();
+
+    alert(product.name + " added to cart.");
+}
+
+
+function updateCartCount() {
+
+    const count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+}
+
+
+function openCart() {
+
+    renderCart();
+
+    openModal("cartModal");
+}
+
+
+function renderCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const totalElement =
+        document.getElementById("cartTotal");
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="no-results">
+                <h3>Your cart is empty</h3>
+                <p>Add products to continue.</p>
+            </div>
+        `;
+
+        totalElement.textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        const itemTotal =
+            item.price * item.quantity;
+
+        total += itemTotal;
+
+        container.innerHTML += `
+
+            <div class="cart-item">
+
+                <div class="cart-item-info">
+                    <strong>${item.name}</strong>
+                    <p>₹${item.price} each</p>
+                </div>
+
+                <div class="quantity-controls">
+
+                    <button onclick="changeQuantity(${item.id}, -1)">
+                        -
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button onclick="changeQuantity(${item.id}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+                <strong>
+                    ₹${itemTotal}
+                </strong>
+
+                <button
+                    class="remove-btn"
+                    onclick="removeFromCart(${item.id})"
+                >
+                    Remove
+                </button>
+
+            </div>
+        `;
+    });
+
+    totalElement.textContent = total;
+}
+
+
+function changeQuantity(id, change) {
+
+    const item = cart.find(
+        item => item.id === id
+    );
+
+    if (!item) return;
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+
+        cart = cart.filter(
+            item => item.id !== id
+        );
+    }
+
+    updateCartCount();
+    renderCart();
+}
+
+
+function removeFromCart(id) {
+
+    cart = cart.filter(
+        item => item.id !== id
+    );
+
+    updateCartCount();
+    renderCart();
+}
+
+
+/* CHECKOUT */
+
+function openCheckout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty.");
+        return;
+    }
+
+    closeModal("cartModal");
+
+    openModal("checkoutModal");
+}
+
+
+function placeOrder() {
+
+    if (cart.length === 0) {
+
+        showAlert(
+            "checkoutAlert",
+            "Your cart is empty.",
+            "error"
+        );
+
+        return;
+    }
+
+    const name =
+        document.getElementById("checkoutName").value.trim();
+
+    const phone =
+        document.getElementById("checkoutPhone").value.trim();
+
+    const address =
+        document.getElementById("checkoutAddress").value.trim();
+
+    if (!name || !phone || !address) {
+
+        showAlert(
+            "checkoutAlert",
+            "Please complete your name, mobile number and home delivery address.",
+            "error"
+        );
+
+        return;
+    }
+
+    const orderId =
+        "MM" + Math.floor(100000 + Math.random() * 900000);
+
+    localStorage.setItem(
+        "miracleMartOrder",
+        orderId
+    );
+
+    localStorage.setItem(
+        "miracleMartAddress",
+        address
+    );
+
+    cart = [];
+
+    updateCartCount();
+
+    closeModal("checkoutModal");
+
+    alert(
+        "Order placed successfully. Your Order ID is " + orderId
+    );
+
+    document.getElementById("trackingInput").value =
+        orderId;
+
+    trackOrder();
+
+    document.getElementById("orders")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+
+/* DELIVERY RANGE */
+
+function checkDelivery() {
+
+    const address =
+        document.getElementById("addressInput")
+        .value
+        .trim();
+
+    const status =
+        document.getElementById("locationStatus");
+
+    if (!address) {
+
+        status.innerHTML = `
+            <div class="alert alert-error" style="display:block;">
+                Please enter your complete home address.
+            </div>
+        `;
+
+        return;
+    }
+
+    localStorage.setItem(
+        "miracleMartAddress",
+        address
+    );
+
+    status.innerHTML = `
+        <div class="alert alert-success" style="display:block;">
+            Address saved. Delivery availability can be confirmed by the marketplace.
+        </div>
+    `;
+}
+
+
+function useLocation() {
+
+    const status =
+        document.getElementById("locationStatus");
+
+    if (!navigator.geolocation) {
+
+        status.innerHTML = `
+            <div class="alert alert-error" style="display:block;">
+                Current location is not supported by this browser.
+            </div>
+        `;
+
+        return;
+    }
+
+    status.innerHTML = `
+        <div class="alert alert-success" style="display:block;">
+            Requesting your current location...
+        </div>
+    `;
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const lat =
+                position.coords.latitude.toFixed(6);
+
+            const lng =
+                position.coords.longitude.toFixed(6);
+
+            status.innerHTML = `
+                <div class="alert alert-success" style="display:block;">
+                    Current location detected.<br>
+                    Latitude: ${lat}<br>
+                    Longitude: ${lng}
+                </div>
+            `;
+        },
+
+        function() {
+
+            status.innerHTML = `
+                <div class="alert alert-error" style="display:block;">
+                    Location permission was not granted.
+                </div>
+            `;
+        }
+    );
+}
+
+
+/* TRACKING */
+
+function trackOrder() {
+
+    const orderId =
+        document.getElementById("trackingInput")
+        .value
+        .trim();
+
+    const result =
+        document.getElementById("trackingResult");
+
+    if (!orderId) {
+
+        result.innerHTML = `
+            <div class="alert alert-error" style="display:block;margin-top:15px;">
+                Please enter an order ID.
+            </div>
+        `;
+
+        return;
+    }
+
+    result.innerHTML = `
+
+        <div class="tracking-box" style="margin-top:20px;">
+
+            <h3>
+                Order ${orderId}
+            </h3>
+
+            <div class="tracking-line">
+
+                <div class="tracking-step">
+                    <div class="tracking-circle">1</div>
+                    <strong>Placed</strong>
+                </div>
+
+                <div class="tracking-step">
+                    <div class="tracking-circle">2</div>
+                    <strong>Confirmed</strong>
+                </div>
+
+                <div class="tracking-step">
+                    <div class="tracking-circle">3</div>
+                    <strong>Preparing</strong>
+                </div>
+
+                <div class="tracking-step">
+                    <div class="tracking-circle">4</div>
+                    <strong>Out for Delivery</strong>
+                </div>
+
+                <div class="tracking-step">
+                    <div class="tracking-circle">5</div>
+                    <strong>Delivered</strong>
+                </div>
+
+            </div>
+
+            <button
+                class="remove-btn"
+                style="margin-top:25px;"
+                onclick="cancelOrder('${orderId}')"
+            >
+                Cancel Order
+            </button>
+
+        </div>
+    `;
+}
+
+
+function cancelOrder(orderId) {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to cancel order " +
+            orderId +
+            "?"
+        );
+
+    if (!confirmed) return;
+
+    alert(
+        "Cancellation request submitted for order " +
+        orderId
+    );
+}
+
+
+/* MODALS */
+
+function openModal(id) {
+
+    document.getElementById(id).style.display = "block";
+}
+
+
+function closeModal(id) {
+
+    document.getElementById(id).style.display = "none";
+}
+
+
+window.onclick = function(event) {
+
+    if (event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+    }
+};
+
+
+/* LOGIN */
+
+function loginDemo() {
+
+    showAlert(
+        "loginAlert",
+        "Demo login interface is ready. Real account authentication will be connected to the backend.",
+        "success"
+    );
+}
+
+
+/* ADDRESS */
+
+function saveAddress() {
+
+    const address =
+        document.getElementById("modalAddress")
+        .value
+        .trim();
+
+    if (!address) {
+
+        showAlert(
+            "addressAlert",
+            "Please enter your home address.",
+            "error"
+        );
+
+        return;
+    }
+
+    localStorage.setItem(
+        "miracleMartAddress",
+        address
+    );
+
+    document.getElementById("addressInput").value =
+        address;
+
+    showAlert(
+        "addressAlert",
+        "Delivery address saved successfully.",
+        "success"
+    );
+}
+
+
+/* VENDOR */
+
+function vendorSubmit() {
+
+    alert(
+        "Vendor application submitted. Backend approval and vendor dashboard will be connected later."
+    );
+
+    closeModal("vendorModal");
+}
+
+
+/* DELIVERY PARTNER */
+
+function deliverySubmit() {
+
+    alert(
+        "Delivery partner application submitted. Backend verification and delivery dashboard will be connected later."
+    );
+
+    closeModal("deliveryModal");
+}
+
+
+/* ALERT */
+
+function showAlert(id, message, type) {
+
+    const element =
+        document.getElementById(id);
+
+    element.textContent = message;
+
+    element.className =
+        "alert " +
+        (type === "success"
+            ? "alert-success"
+            : "alert-error");
+
+    element.style.display = "block";
+}
+
+
+/* LOAD SAVED ADDRESS */
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    displayProducts();
+
+    const savedAddress =
+        localStorage.getItem(
+            "miracleMartAddress"
+        );
+
+    if (savedAddress) {
+
+        document.getElementById(
+            "addressInput"
+        ).value = savedAddress;
+    }
+
+});
+
+</script>
+
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL = "https://usatvqapdljylqrhfbke.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6xL86GvirsmAUiW2jdfvAg_mLzAGmTJ";
+
+    const supabaseClient = supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    console.log("Miracle Mart: Supabase connected");
+</script></body>
+<!-- GitHub Pages deployment refresh -->
